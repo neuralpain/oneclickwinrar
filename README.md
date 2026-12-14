@@ -1,8 +1,8 @@
 > [!TIP]
 > ### RARLAB® Latest Release
-> **WinRAR 7.23**
+> **WinRAR 7.30**
 >
-> Use [`installrar_723`](#install-only-pattern-supported-by-installrarcmd-oneclickrarcmd) to update the software. 🚀
+> Use [`installrar_730`](#install-only-pattern-supported-by-installrarcmd-oneclickrarcmd) to update the software. 🚀
 >
 > <details>
 > <summary>View changes</summary>
@@ -11,28 +11,28 @@
 >                 WinRAR - What's new in the latest version
 >
 >
->   Version 7.23
+>   Version 7.30
 >
->   1. Heap overflow vulnerability is fixed in RAR5 recovery volume
->      data reconstruction code. It affects WinRAR, RAR and UnRAR.
->      UnRAR.dll library doesn't include recovery volume processing,
->      so it is not affected.
+>   1. Added decompression support for sparse files in TAR archives
+>      in both GNU TAR and PAX sparse formats. WinRAR attempts to create
+>      Windows sparse files when unpacking them and resorts to filling
+>      sparse holes with 0 if it is not possible.
 >
->      We are thankful to Arjun Basnet from Securin Labs for letting us know
->      about this security issue.
+>   2. New "Tab size" option in WinRAR "Settings/Viewer" defines the internal
+>      viewer tab size.
 >
->   2. Symbolic link pointing outside of destination folder could be created
->      even without -ola switch, when extracting a specially crafted
->      RAR archive by WinRAR, RAR, UnRAR or UnRAR.dll library.
+>   3. NTFS alternate data streams:
 >
->      Further check in extraction code prevents placing files to such folder
->      even in case of multiple extraction commands, excluding the possibility
->      of path traversal attack for WinRAR, RAR or UnRAR based extraction.
->      It limits the potential threat to a case where another tool uses this
->      symbolic link to store files.
+>      a) command line RAR displays stream names when saving them to archive,
+>         also as when extracting or testing archived streams.
+>         Previously they were processed silently.
 >
->      We are thankful to scofaild23-bnomran for letting us know about this
->      security issue.
+>         Stream positions in solid archiving display output can mismatch
+>         their actual archive positions, because of internal buffering
+>         applied to groups of smaller files;
+>
+>      b) command line -kb switch and GUI WinRAR "Keep broken files" option
+>         are respected also for streams. If stream data is damaged,
 >
 > [ ... ]
 >
